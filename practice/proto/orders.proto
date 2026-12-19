@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package orders;
+
+// Практика: сервис заказов с unary, server streaming и client streaming.
+service Orders {
+  rpc CreateOrder (OrderRequest) returns (OrderReply);
+  rpc ListOrders (ListRequest) returns (stream OrderReply);
+  rpc UploadOrders (stream OrderRequest) returns (UploadSummary);
+}
+
+message OrderRequest {
+  string id = 1;
+  string customer = 2;
+  int32 amount = 3;
+}
+
+message OrderReply {
+  string id = 1;
+  string customer = 2;
+  int32 amount = 3;
+  string status = 4;
+}
+
+message ListRequest {
+  string customer = 1;
+}
+
+message UploadSummary {
+  int32 count = 1;
+  int32 total_amount = 2;
+}

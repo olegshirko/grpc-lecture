@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package demo;
+
+// Демонстрационный сервис для лекции: все четыре режима gRPC.
+service Demo {
+  // Unary: один запрос — один ответ.
+  rpc SayHello (HelloRequest) returns (HelloReply);
+
+  // Server streaming: один запрос — поток ответов.
+  rpc CountDown (CountDownRequest) returns (stream CountReply);
+
+  // Client streaming: поток запросов — один ответ.
+  rpc Sum (stream Number) returns (SumReply);
+
+  // Bidirectional streaming: поток запросов — поток ответов.
+  rpc Chat (stream ChatMessage) returns (stream ChatMessage);
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}
+
+message CountDownRequest {
+  int32 start = 1;
+}
+
+message CountReply {
+  int32 value = 1;
+}
+
+message Number {
+  int32 value = 1;
+}
+
+message SumReply {
+  int32 total = 1;
+  int32 count = 2;
+}
+
+message ChatMessage {
+  string author = 1;
+  string text = 2;
+}

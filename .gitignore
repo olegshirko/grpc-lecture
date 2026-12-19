@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Решения практики не публикуются
+practice/solutions/
+
+# Презентация и речь не публикуются
+slides/
